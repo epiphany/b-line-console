@@ -1,0 +1,35 @@
+{
+  "name": "b-line-console",
+  "productName": "B-Line Console",
+  "version": "0.3.0",
+  "description": "Unofficial desktop console for a B-Line server.",
+  "author": "B-Line Console contributors",
+  "main": "src/main.js",
+  "homepage": "https://github.com/nxtlvlyt/b-line",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage deb --publish never",
+    "dist:win": "electron-builder --win nsis --publish never"
+  },
+  "build": {
+    "appId": "community.blineconsole.app",
+    "files": [
+      "src/**/*"
+    ],
+    "linux": {
+      "category": "Development",
+      "maintainer": "B-Line Console contributors <noreply@users.noreply.github.com>"
+    },
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
