@@ -34,7 +34,7 @@ html.bln-clean .chat-sidebar { top:76px; }
 
 /* Specific fixes */
 html.bln-clean .tabs button[aria-selected="false"] { background:transparent; }
-html.bln-clean button.ghost:not(#theme-toggle):not(#lock-btn) { border-color:var(--line); background:var(--panel); }
+html.bln-clean button.ghost:not(#theme-toggle):not(#lock-btn):not([aria-pressed="true"]) { border-color:var(--line); background:var(--panel); }
 
 /* Enterprise header and summary strip */
 html.bln-clean .app-header { background:#0b1f3a; border-bottom:3px solid #2f81f7; color:#fff; }
@@ -45,3 +45,13 @@ html.bln-clean .bln-summary { display:grid; grid-template-columns:repeat(auto-fi
 html.bln-clean .bln-item { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px; min-width:0; }
 html.bln-clean .bln-label { display:block; font-size:12px; color:var(--faint); }
 html.bln-clean .bln-value { display:block; font-size:16px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+/* Selected filters keep a solid fill so their label stays readable */
+html.bln-clean button:is([aria-pressed="true"]), html.bln-clean button:is([aria-pressed="true"]):hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+/* Command palette */
+.bln-palette { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.45); display:flex; justify-content:center; align-items:flex-start; padding-top:12vh; }
+.bln-palette > div { width:min(560px, 92vw); background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:10px; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+.bln-palette input { width:100%; margin-bottom:6px; }
+.bln-row { padding:8px 12px; border-radius:8px; cursor:pointer; }
+.bln-row.on, .bln-row:hover { background:color-mix(in srgb, var(--accent) 16%, transparent); }

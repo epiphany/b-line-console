@@ -1,7 +1,7 @@
 {
   "name": "b-line-console",
   "productName": "B-Line Console",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Unofficial desktop console for a B-Line server.",
   "author": "B-Line Console contributors",
   "main": "src/main.js",
